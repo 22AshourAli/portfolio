@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          var l = localStorage.getItem("lang");
+          var html = document.documentElement;
+          html.classList.remove("dark", "light");
+          html.classList.add(t === "light" ? "light" : "dark");
+          if (l === "en") {
+            html.lang = "en";
+            html.dir = "ltr";
+          } else {
+            html.lang = "ar";
+            html.dir = "rtl";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/logo-black.png"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/logo-white.png"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0D0D0F" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="canonical" href="https://ashour-portfolio.ashour-ali.workers.dev/" />
+    <title>Ashour Ali — Data Analyst &amp; Odoo Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Ashour Ali Ashour — Data Analyst & Odoo Developer based in Riyadh. Skilled in Power BI, Excel, SQL, Odoo ERP, Python, PostgreSQL, React, and Tailwind CSS."
+    />
+    <meta
+      name="keywords"
+      content="Ashour Ali, Data Analyst, Odoo Developer, ERP Developer, Front-End Web Developer, Power BI, Power Query, Excel, Python Developer, Odoo ORM, PostgreSQL, QWeb, MIS, Portfolio, Riyadh, مطور اودو, محلل بيانات, مطور مواقع"
+    />
+    <meta name="author" content="Ashour Ali Ashour" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ashour-portfolio.ashour-ali.workers.dev/" />
+    <meta property="og:title" content="Ashour Ali — Data Analyst & Odoo Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Professional portfolio of Ashour Ali Ashour — Data Analyst & Odoo ERP Developer based in Riyadh."
+    />
+    <meta property="og:image" content="https://ashour-portfolio.ashour-ali.workers.dev/og-image.png" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://ashour-portfolio.ashour-ali.workers.dev/" />
+    <meta name="twitter:title" content="Ashour Ali — Data Analyst & Odoo Developer" />
+    <meta
+      name="twitter:description"
+      content="Data Analyst & Odoo Developer specializing in Power BI, Excel, Python, Odoo ORM, and PostgreSQL."
+    />
+    <meta name="twitter:image" content="https://ashour-portfolio.ashour-ali.workers.dev/og-image.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Cairo:wght@400;500;600;700;800&display=swap"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ashour Ali Ashour",
+        "jobTitle": "Data Analyst & Odoo Developer",
+        "email": "ashourali1v@gmail.com",
+        "telephone": "+966 539220371",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Riyadh",
+          "addressCountry": "SA"
+        },
+        "sameAs": [
+          "https://github.com/22AshourAli",
+          "https://www.linkedin.com/in/ashour-ali-476590284/"
+        ],
+        "knowsAbout": [
+          "Data Analysis",
+          "Power BI",
+          "Excel",
+          "Power Query",
+          "SQL",
+          "Odoo",
+          "Python",
+          "ERP",
+          "PostgreSQL",
+          "XML",
+          "QWeb",
+          "HTML",
+          "CSS",
+          "Tailwind",
+          "React"
+        ],
+        "nationality": "Egyptian",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Faculty of Management Information Systems"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
