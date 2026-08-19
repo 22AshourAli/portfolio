@@ -6,14 +6,14 @@ import { personal, t } from "@/lib/content";
 export function Footer() {
   const { lang } = useAppPrefs();
   return (
-    <footer className="border-t border-border py-10 px-5 md:px-8">
+    <footer className="border-t border-border py-10 px-5 md:px-8" role="contentinfo">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         <p className="text-sm text-muted-foreground text-center md:text-start">
           {t.footer.rights[lang]}
-          <span className="mx-2 opacity-40">•</span>
+          <span className="mx-2 opacity-40" aria-hidden="true">•</span>
           <span className="font-mono">{t.footer.built[lang]}</span>
         </p>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2" aria-label={lang === "ar" ? "روابط التواصل الاجتماعي" : "Social links"}>
           {[
             { icon: Github, href: personal.github, label: "GitHub" },
             { icon: Linkedin, href: personal.linkedin, label: "LinkedIn" },
@@ -39,11 +39,14 @@ export function Footer() {
 
 export function FloatingActions() {
   const [show, setShow] = useState(false);
+  const { lang } = useAppPrefs();
+
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 500);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
   return (
     <>
       <a
@@ -58,7 +61,7 @@ export function FloatingActions() {
       {show && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          aria-label="Back to top"
+          aria-label={lang === "ar" ? "العودة للأعلى" : "Back to top"}
           className="cursor-pointer fixed bottom-24 end-6 z-40 h-11 w-11 grid place-items-center rounded-full glass hover:border-primary hover:text-primary transition-colors"
         >
           <ArrowUp className="h-4 w-4" />

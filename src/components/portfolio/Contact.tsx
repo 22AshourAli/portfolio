@@ -18,7 +18,6 @@ import { useAppPrefs } from "@/hooks/use-app-prefs";
 import { personal, t } from "@/lib/content";
 import { Section, SectionHeader } from "./Section";
 
-// ─── Schema ────────────────────────────────────────────────────────────────────
 const getContactSchema = (lang: "en" | "ar") =>
   z.object({
     name: z
@@ -57,7 +56,6 @@ type Touched = Partial<Record<FieldName, boolean>>;
 const GOOGLE_SHEETS_URL =
   "https://script.google.com/macros/s/AKfycbxEL2Uwr_4b_TmLFSx0rUMkoSdIC0QEGCAk_uO3Ad5F4ChELZIqJZL0oRZVsp5FRS-PsA/exec";
 
-// ─── Component ─────────────────────────────────────────────────────────────────
 export function Contact() {
   const { lang } = useAppPrefs();
   const [loading, setLoading] = useState(false);
@@ -68,7 +66,6 @@ export function Contact() {
 
   const schema = getContactSchema(lang);
 
-  // Validate a single field on blur/change
   const validateField = useCallback(
     (field: FieldName, value: string) => {
       const partial = schema.pick({ [field]: true } as Record<FieldName, true>).safeParse({ [field]: value });
@@ -94,8 +91,6 @@ export function Contact() {
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    // Mark all as touched & validate all
     const allTouched: Touched = { name: true, email: true, phone: true, message: true };
     setTouched(allTouched);
 
@@ -107,7 +102,6 @@ export function Contact() {
         if (!newErrors[field]) newErrors[field] = issue.message;
       });
       setErrors(newErrors);
-      // Scroll to first error field
       const firstField = parsed.error.issues[0].path[0] as string;
       document.querySelector<HTMLElement>(`[name="${firstField}"]`)?.focus();
       return;
@@ -122,7 +116,6 @@ export function Contact() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
       });
-
       toast.success(t.contact.form.success[lang]);
       setDone(true);
       setValues({ name: "", email: "", phone: "", message: "" });
@@ -151,15 +144,14 @@ export function Contact() {
     <Section id="contact">
       <SectionHeader eyebrow={t.contact.eyebrow[lang]} title={t.contact.title[lang]} />
 
-      {/* Badge + subtitle */}
       <div className="flex flex-col items-start mb-10 gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-primary/15 text-primary border border-primary/30">
-            <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
             {t.contact.badge[lang]}
           </span>
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-secondary/60 text-muted-foreground border border-border">
-            <MapPin className="h-3.5 w-3.5 accent-text" />
+            <MapPin className="h-3.5 w-3.5 accent-text" aria-hidden="true" />
             {t.contact.location[lang]}
           </span>
         </div>
@@ -167,7 +159,6 @@ export function Contact() {
       </div>
 
       <div className="grid lg:grid-cols-5 gap-8">
-        {/* ── Form ── */}
         <motion.form
           onSubmit={onSubmit}
           initial={{ opacity: 0, y: 28 }}
@@ -176,9 +167,9 @@ export function Contact() {
           transition={{ duration: 0.55 }}
           className="lg:col-span-3 glass rounded-2xl p-6 md:p-8 space-y-5"
           noValidate
+          aria-label={lang === "ar" ? "نموذج التواصل" : "Contact form"}
         >
           <div className="grid sm:grid-cols-2 gap-5">
-            {/* Name */}
             <InputField
               name="name"
               label={t.contact.form.name[lang]}
@@ -189,7 +180,6 @@ export function Contact() {
               onBlur={() => handleBlur("name")}
               lang={lang}
             />
-            {/* Email */}
             <InputField
               name="email"
               label={t.contact.form.email[lang]}
@@ -203,7 +193,6 @@ export function Contact() {
             />
           </div>
 
-          {/* Phone */}
           <InputField
             name="phone"
             label={t.contact.form.phone[lang]}
@@ -216,7 +205,6 @@ export function Contact() {
             lang={lang}
           />
 
-          {/* Message */}
           <div className="relative">
             <InputField
               name="message"
@@ -228,17 +216,15 @@ export function Contact() {
               onBlur={() => handleBlur("message")}
               lang={lang}
             />
-            {/* Character counter */}
-            <div className={`flex items-center justify-between mt-1 px-1 text-[11px] ${msgColor}`}>
+            <div className={`flex items-center justify-between mt-1 px-1 text-[11px] ${msgColor}`} aria-live="polite">
               <span />
               <span>
                 {msgLen}
                 <span className="opacity-50"> / 1000</span>
               </span>
             </div>
-            {/* Progress bar */}
             {msgLen > 0 && (
-              <div className="mt-0.5 h-0.5 rounded-full bg-border overflow-hidden">
+              <div className="mt-0.5 h-0.5 rounded-full bg-border overflow-hidden" role="progressbar" aria-valuenow={msgLen} aria-valuemin={0} aria-valuemax={1000}>
                 <motion.div
                   className={`h-full rounded-full ${
                     msgLen > 900 ? "bg-red-400" : msgLen > 700 ? "bg-amber-400" : "bg-primary"
@@ -251,7 +237,6 @@ export function Contact() {
             )}
           </div>
 
-          {/* Submit */}
           <motion.button
             type="submit"
             disabled={loading || done}
@@ -283,7 +268,6 @@ export function Contact() {
           </motion.button>
         </motion.form>
 
-        {/* ── Contact Cards ── */}
         <div className="lg:col-span-2 grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
           {cards.map((c, i) => (
             <motion.a
@@ -313,7 +297,6 @@ export function Contact() {
   );
 }
 
-// ─── InputField ────────────────────────────────────────────────────────────────
 function InputField({
   name,
   label,
@@ -355,12 +338,10 @@ function InputField({
   return (
     <div className="relative">
       <div className="relative">
-        {/* Icon */}
         {icon && !textarea && (
           <span
-            className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground/60 peer-focus:text-primary transition-colors ${
-              isRtl ? "right-3" : "left-3"
-            }`}
+            className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground/60 peer-focus:text-primary transition-colors ${isRtl ? "right-3" : "left-3"}`}
+            aria-hidden="true"
           >
             {icon}
           </span>
@@ -394,24 +375,22 @@ function InputField({
           />
         )}
 
-        {/* Floating label */}
-        <span
+        <label
+          htmlFor={`field-${name}`}
           className={`pointer-events-none absolute top-1.5 text-[11px] font-mono uppercase tracking-wider transition-colors ${
             hasError ? "text-red-400" : "text-muted-foreground peer-focus:text-primary"
           } ${icon && !textarea ? (isRtl ? "right-10" : "left-10") : isRtl ? "right-4" : "left-4"}`}
         >
           {label}
-        </span>
+        </label>
 
-        {/* Error icon */}
         {hasError && (
-          <span className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-red-400 ${isRtl ? "left-3" : "right-3"}`}>
+          <span className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-red-400 ${isRtl ? "left-3" : "right-3"}`} aria-hidden="true">
             <AlertCircle className="h-4 w-4" />
           </span>
         )}
       </div>
 
-      {/* Inline error message */}
       <AnimatePresence>
         {hasError && (
           <motion.p

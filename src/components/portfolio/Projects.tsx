@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, ExternalLink, BarChart3, X } from "lucide-react";
+import { Github, ExternalLink, BarChart3, X, Palette } from "lucide-react";
 import { useAppPrefs } from "@/hooks/use-app-prefs";
 import { t } from "@/lib/content";
 import { Section, SectionHeader } from "./Section";
 
-const FILTERS = ["all", "odoo", "data", "frontend"] as const;
+const FILTERS = ["all", "odoo", "data", "frontend", "design"] as const;
 type Filter = (typeof FILTERS)[number];
 
 export function Projects() {
@@ -30,11 +30,13 @@ export function Projects() {
     <Section id="projects" className="bg-surface/40">
       <SectionHeader eyebrow={t.projects.eyebrow[lang]} title={t.projects.title[lang]} />
 
-      <div className="flex flex-wrap justify-center gap-2 mb-10">
+      <div className="flex flex-wrap justify-center gap-2 mb-10" role="tablist" aria-label={lang === "ar" ? "تصفية المشاريع" : "Filter projects"}>
         {FILTERS.map((k) => (
           <button
             key={k}
             onClick={() => setFilter(k)}
+            role="tab"
+            aria-selected={filter === k}
             className={`cursor-pointer px-4 py-1.5 rounded-full text-sm font-mono border transition-colors ${
               filter === k
                 ? "bg-primary text-primary-foreground border-primary shadow-glow"
@@ -50,22 +52,25 @@ export function Projects() {
         {items.map((p, i) => {
           const image = (p as (typeof t.projects.items)[number] & { image?: string }).image;
           const isData = p.kind === "data";
-          const Icon = p.kind === "odoo" ? Github : isData ? BarChart3 : ExternalLink;
+          const isDesign = p.kind === "design";
+          const Icon = p.kind === "odoo" ? Github : isData ? BarChart3 : isDesign ? Palette : ExternalLink;
           const cta =
             p.kind === "odoo"
               ? t.projects.viewCode[lang]
               : isData
                 ? t.projects.viewDashboard[lang]
-                : t.projects.viewLive[lang];
+                : isDesign
+                  ? t.projects.viewDesign[lang]
+                  : t.projects.viewLive[lang];
 
           return (
             <motion.a
               key={p.name.en}
               href={p.link}
-              target={isData ? undefined : "_blank"}
-              rel={isData ? undefined : "noreferrer"}
+              target={isData || isDesign ? undefined : "_blank"}
+              rel={isData || isDesign ? undefined : "noreferrer"}
               onClick={(e) => {
-                if (isData && image) {
+                if ((isData || isDesign) && image) {
                   e.preventDefault();
                   setLightbox(image);
                 }
@@ -89,7 +94,7 @@ export function Projects() {
                     }}
                   />
                 ) : (
-                  <div className="absolute inset-0 grid place-items-center font-mono text-6xl font-bold accent-text opacity-25 group-hover:opacity-50 transition-opacity">
+                  <div className="absolute inset-0 grid place-items-center font-mono text-6xl font-bold accent-text opacity-25 group-hover:opacity-50 transition-opacity" aria-hidden="true">
                     0{i + 1}
                   </div>
                 )}
@@ -105,7 +110,7 @@ export function Projects() {
                   <h3 className="font-display text-lg font-bold leading-snug">
                     {p.name[lang]}
                   </h3>
-                  <span className="font-mono text-xs accent-text shrink-0">0{i + 1}</span>
+                  <span className="font-mono text-xs accent-text shrink-0" aria-hidden="true">0{i + 1}</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {p.tags.map((tag) => (
@@ -137,6 +142,7 @@ export function Projects() {
             onClick={() => setLightbox(null)}
             role="dialog"
             aria-modal="true"
+            aria-label={lang === "ar" ? "معاينة التصميم" : "Design preview"}
             className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
           >
             <button
@@ -155,7 +161,7 @@ export function Projects() {
               transition={{ duration: 0.3 }}
               onClick={(e) => e.stopPropagation()}
               src={lightbox}
-              alt={lang === "ar" ? "معاينة لوحة البيانات" : "Dashboard preview"}
+              alt={lang === "ar" ? "معاينة" : "Preview"}
               className="max-w-full max-h-[88vh] rounded-xl shadow-2xl object-contain"
             />
           </motion.div>

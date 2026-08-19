@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, Download, Mail, Github, Linkedin } from "lucide-react";
+import { ArrowDown, Download, Mail, Github, Linkedin, Smartphone } from "lucide-react";
 import { useAppPrefs } from "@/hooks/use-app-prefs";
 import { personal, t } from "@/lib/content";
 
@@ -10,6 +10,8 @@ export function Hero() {
   const [idx, setIdx] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+  const [showInstall, setShowInstall] = useState(false);
 
   useEffect(() => {
     const current = roles[idx % roles.length];
@@ -33,14 +35,35 @@ export function Hero() {
     return () => clearTimeout(timeout);
   }, [text, deleting, idx, roles]);
 
+  useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+      setShowInstall(true);
+    };
+    window.addEventListener("beforeinstallprompt", handler);
+    return () => window.removeEventListener("beforeinstallprompt", handler);
+  }, []);
+
+  const handleInstall = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === "accepted") {
+      setShowInstall(false);
+      setDeferredPrompt(null);
+    }
+  };
+
   return (
     <section id="home" className="relative min-h-[100svh] flex items-center overflow-hidden pt-20">
-      <div className="absolute inset-0 grid-bg pointer-events-none" />
+      <div className="absolute inset-0 grid-bg pointer-events-none" aria-hidden="true" />
       <div
         className="absolute inset-0 pointer-events-none"
         style={{ background: "var(--gradient-hero)" }}
+        aria-hidden="true"
       />
-      <div className="absolute -top-40 -end-40 h-[28rem] w-[28rem] rounded-full bg-primary/20 blur-[120px] animate-float pointer-events-none" />
+      <div className="absolute -top-40 -end-40 h-[28rem] w-[28rem] rounded-full bg-primary/20 blur-[120px] animate-float pointer-events-none" aria-hidden="true" />
 
       <div className="relative max-w-7xl mx-auto px-5 md:px-8 w-full grid lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-7 space-y-8">
@@ -49,6 +72,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="font-mono text-sm accent-text"
+            aria-hidden="true"
           >
             <span className="opacity-60">$</span> {t.hero.greet[lang]}
           </motion.p>
@@ -67,6 +91,9 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.25 }}
             className="text-2xl md:text-3xl font-display font-semibold"
+            role="status"
+            aria-live="polite"
+            aria-label={lang === "ar" ? "المسمى الوظيفي الحالي" : "Current role"}
           >
             <span className="accent-text caret">{text || "\u00A0"}</span>
           </motion.div>
@@ -90,6 +117,7 @@ export function Hero() {
               href={personal.cv}
               download
               className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-semibold shadow-glow hover:scale-[1.03] transition-transform"
+              aria-label={t.hero.downloadCV[lang]}
             >
               <Download className="h-4 w-4" />
               {t.hero.downloadCV[lang]}
@@ -97,10 +125,23 @@ export function Hero() {
             <button
               onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border hover:border-primary hover:text-primary transition-colors font-semibold"
+              aria-label={t.hero.contactMe[lang]}
             >
               <Mail className="h-4 w-4" />
               {t.hero.contactMe[lang]}
             </button>
+            {showInstall && (
+              <motion.button
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                onClick={handleInstall}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-primary/50 hover:border-primary hover:text-primary transition-colors font-semibold"
+                aria-label={lang === "ar" ? "تثبيت التطبيق" : "Install App"}
+              >
+                <Smartphone className="h-4 w-4" />
+                {lang === "ar" ? "تثبيت التطبيق" : "Install App"}
+              </motion.button>
+            )}
           </motion.div>
 
           <motion.div
@@ -128,12 +169,12 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Right code card */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.3 }}
           className="lg:col-span-5 hidden lg:block"
+          aria-hidden="true"
         >
           <div className="glass rounded-2xl p-6 shadow-elevated relative overflow-hidden">
             <div className="absolute inset-x-0 top-0 h-px animate-shimmer" />
@@ -164,7 +205,7 @@ export function Hero() {
       <button
         onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
         className="cursor-pointer absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-        aria-label="Scroll"
+        aria-label={t.hero.scroll[lang]}
       >
         <span className="text-xs font-mono uppercase tracking-widest">{t.hero.scroll[lang]}</span>
         <ArrowDown className="h-4 w-4 animate-bounce" />

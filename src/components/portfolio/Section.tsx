@@ -10,6 +10,7 @@ export function SectionHeader({ eyebrow, title }: { eyebrow: string; title: stri
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.5 }}
         className="font-mono text-sm accent-text mb-3"
+        aria-hidden="true"
       >
         {eyebrow}
       </motion.p>
@@ -36,7 +37,7 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} className={`relative py-24 md:py-32 px-5 md:px-8 ${className}`}>
+    <section id={id} className={`relative py-24 md:py-32 px-5 md:px-8 ${className}`} aria-labelledby={`${id}-heading`}>
       <div className="max-w-7xl mx-auto">{children}</div>
     </section>
   );

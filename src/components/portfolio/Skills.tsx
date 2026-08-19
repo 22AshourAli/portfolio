@@ -19,7 +19,7 @@ export function Skills() {
             className="glass rounded-2xl p-6 md:p-7 hover:border-primary/40 transition-colors"
           >
             <h3 className="font-display text-xl font-bold mb-5 flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-primary shadow-glow" />
+              <span className="h-2 w-2 rounded-full bg-primary shadow-glow" aria-hidden="true" />
               {group.title[lang]}
             </h3>
             <ul className="space-y-4">
@@ -27,9 +27,16 @@ export function Skills() {
                 <li key={item.name}>
                   <div className="flex items-center justify-between mb-2 text-sm">
                     <span className="font-medium">{item.name}</span>
-                    <span className="font-mono text-xs accent-text">{item.level}%</span>
+                    <span className="font-mono text-xs accent-text" aria-label={`${item.level}%`}>{item.level}%</span>
                   </div>
-                  <div className="h-1.5 rounded-full bg-secondary overflow-hidden">
+                  <div
+                    className="h-1.5 rounded-full bg-secondary overflow-hidden"
+                    role="progressbar"
+                    aria-valuenow={item.level}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-label={`${item.name}: ${item.level}%`}
+                  >
                     <motion.div
                       initial={{ width: 0 }}
                       whileInView={{ width: `${item.level}%` }}

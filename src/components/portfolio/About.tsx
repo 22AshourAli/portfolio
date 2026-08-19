@@ -39,9 +39,15 @@ export function About() {
           className="lg:col-span-4 flex justify-center mb-12 lg:mb-0"
         >
           <div className="relative">
-            <div className="absolute inset-0 rounded-3xl bg-primary/30 blur-3xl" />
+            <div className="absolute inset-0 rounded-3xl bg-primary/30 blur-3xl" aria-hidden="true" />
             <div className="relative h-56 w-56 md:h-72 md:w-72 rounded-3xl glass grid place-items-center shadow-elevated transition-transform hover:scale-105 duration-300">
-              <img src="/ashour_ali.jpg" alt="Ashour Ali" loading="lazy" decoding="async" className="w-full h-full object-cover rounded-3xl" />
+              <img
+                src="/ashour_ali.jpg"
+                alt={lang === "ar" ? "عاشور علي عاشور — محلل بيانات ومطور أودو" : "Ashour Ali Ashour — Data Analyst & Odoo Developer"}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover rounded-3xl"
+              />
             </div>
           </div>
         </motion.div>

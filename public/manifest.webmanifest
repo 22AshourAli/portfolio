@@ -1,7 +1,7 @@
 {
-  "name": "Ashour Ali — Data Analyst & Odoo Developer",
-  "short_name": "Ashour",
-  "description": "Professional portfolio of Ashour Ali Ashour — Data Analyst & Odoo Developer based in Riyadh, Saudi Arabia.",
+  "name": "Ashour Ali — Data Analyst, Odoo Developer & Front-End Engineer",
+  "short_name": "Ashour Ali",
+  "description": "Professional portfolio of Ashour Ali Ashour — Data Analyst, Odoo ERP Developer, Front-End Web Developer & Graphic Designer based in Riyadh, Saudi Arabia.",
   "start_url": "/",
   "id": "/",
   "scope": "/",
@@ -11,6 +11,16 @@
   "theme_color": "#0D0D0F",
   "lang": "ar",
   "dir": "rtl",
+  "categories": ["business", "portfolio", "productivity"],
+  "screenshots": [
+    {
+      "src": "/og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Ashour Ali Portfolio — Desktop View"
+    }
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",
@@ -29,6 +39,20 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Contact Ashour",
+      "short_name": "Contact",
+      "url": "/#contact",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "View Projects",
+      "short_name": "Projects",
+      "url": "/#projects",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

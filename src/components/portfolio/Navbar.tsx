@@ -40,29 +40,34 @@ export function Navbar() {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled ? "glass shadow-elevated" : "bg-transparent"
       }`}
+      role="banner"
     >
-      <nav className="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
-        <button onClick={() => go("home")} className="cursor-pointer flex items-center gap-2 group" aria-label="Home">
+      <nav className="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4" aria-label={lang === "ar" ? "القائمة الرئيسية" : "Main navigation"}>
+        <button onClick={() => go("home")} className="cursor-pointer flex items-center gap-2 group" aria-label={lang === "ar" ? "الرئيسية" : "Home"}>
           <img
             src={theme === "dark" ? logoWhite : logoBlack}
             alt="Ashour Ali logo"
             className="h-9 w-9 md:h-10 md:w-10 object-contain transition-transform group-hover:scale-110"
+            width="40"
+            height="40"
           />
           <span className="hidden sm:inline font-display font-bold tracking-tight text-base">Ashour<span className="accent-text">.</span></span>
         </button>
 
-        <ul className="hidden lg:flex items-center gap-1">
+        <ul className="hidden lg:flex items-center gap-1" role="menubar">
           {SECTIONS.map((id) => (
-            <li key={id}>
+            <li key={id} role="none">
               <button
                 onClick={() => go(id)}
+                role="menuitem"
+                aria-current={active === id ? "page" : undefined}
                 className={`cursor-pointer relative px-3 py-2 text-sm font-medium rounded-md transition-colors ${
                   active === id ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {t.nav[id as keyof typeof t.nav][lang]}
                 {active === id && (
-                  <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-primary" />
+                  <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-primary" aria-hidden="true" />
                 )}
               </button>
             </li>
@@ -72,21 +77,22 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <button
             onClick={toggleLang}
-            aria-label="Toggle language"
+            aria-label={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
             className="cursor-pointer h-10 w-10 grid place-items-center rounded-full border border-border hover:border-primary hover:text-primary transition-colors"
           >
             <Languages className="h-4 w-4" />
           </button>
           <button
             onClick={toggleTheme}
-            aria-label="Toggle theme"
+            aria-label={lang === "ar" ? (theme === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن") : (theme === "dark" ? "Switch to light mode" : "Switch to dark mode")}
             className="cursor-pointer h-10 w-10 grid place-items-center rounded-full border border-border hover:border-primary hover:text-primary transition-colors"
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
           <button
             onClick={() => setOpen((v) => !v)}
-            aria-label="Menu"
+            aria-label={open ? (lang === "ar" ? "إغلاق القائمة" : "Close menu") : (lang === "ar" ? "فتح القائمة" : "Open menu")}
+            aria-expanded={open}
             className="cursor-pointer lg:hidden h-10 w-10 grid place-items-center rounded-full border border-border"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -95,12 +101,13 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="lg:hidden glass border-t border-border">
+        <div className="lg:hidden glass border-t border-border" role="navigation" aria-label={lang === "ar" ? "قائمة الجوال" : "Mobile navigation"}>
           <ul className="px-5 py-4 flex flex-col gap-1">
             {SECTIONS.map((id) => (
               <li key={id}>
                 <button
                   onClick={() => go(id)}
+                  aria-current={active === id ? "page" : undefined}
                   className={`cursor-pointer w-full text-start px-3 py-3 rounded-md text-sm font-medium ${
                     active === id ? "bg-secondary text-foreground" : "text-muted-foreground"
                   }`}

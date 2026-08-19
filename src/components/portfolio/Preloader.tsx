@@ -22,7 +22,8 @@ export function Preloader() {
       animate={{ opacity: done ? 0 : 1 }}
       transition={{ duration: 0.5, ease: "easeInOut" }}
       className="fixed inset-0 z-[9999] grid place-items-center bg-background"
-      aria-hidden
+      role="status"
+      aria-label="Loading"
     >
       <div className="flex flex-col items-center gap-6">
         <span className="font-display text-3xl md:text-4xl font-extrabold gradient-text">

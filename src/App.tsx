@@ -22,10 +22,16 @@ const fallback = <div className="min-h-[30vh]" />;
 export default function App() {
   return (
     <AppPrefsProvider>
+      <a
+        href="#main-content"
+        className="sr-only sr-only-focusable"
+      >
+        Skip to main content
+      </a>
       <Preloader />
       <ScrollProgress />
       <CursorGlow />
-      <main className="relative overflow-x-hidden">
+      <main id="main-content" className="relative overflow-x-hidden" role="main">
         <Navbar />
         <Hero />
         <Suspense fallback={fallback}>

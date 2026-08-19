@@ -14,12 +14,14 @@ export function Experience() {
     <Section id="experience">
       <SectionHeader eyebrow={t.experience.eyebrow[lang]} title={t.experience.title[lang]} />
 
-      <div className="flex flex-wrap justify-center gap-2 mb-10">
+      <div className="flex flex-wrap justify-center gap-2 mb-10" role="tablist" aria-label={lang === "ar" ? "الخبرات العملية" : "Work experience"}>
         {t.experience.items.map((it, i) => (
           <button
             key={i}
             onClick={() => setActive(i)}
-            aria-pressed={active === i}
+            role="tab"
+            aria-selected={active === i}
+            aria-controls={`experience-panel-${i}`}
             className={`cursor-pointer px-5 py-2.5 rounded-full text-sm font-mono border transition-colors ${
               active === i
                 ? "bg-primary text-primary-foreground border-primary shadow-glow"
@@ -35,33 +37,35 @@ export function Experience() {
         <AnimatePresence mode="wait">
           <motion.div
             key={active}
+            id={`experience-panel-${active}`}
+            role="tabpanel"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.35 }}
             className="glass rounded-3xl p-7 md:p-10 relative overflow-hidden"
           >
-            <div className="absolute -top-24 -end-24 h-64 w-64 rounded-full bg-primary/15 blur-3xl pointer-events-none" />
+            <div className="absolute -top-24 -end-24 h-64 w-64 rounded-full bg-primary/15 blur-3xl pointer-events-none" aria-hidden="true" />
             <div className="relative">
               <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
                 <h3 className="font-display text-2xl md:text-3xl font-bold flex items-center gap-3">
-                  <span className="h-10 w-10 rounded-xl bg-primary text-primary-foreground grid place-items-center shadow-glow shrink-0">
+                  <span className="h-10 w-10 rounded-xl bg-primary text-primary-foreground grid place-items-center shadow-glow shrink-0" aria-hidden="true">
                     <Briefcase className="h-5 w-5" />
                   </span>
                   {item.role[lang]}
                 </h3>
                 <span className="inline-flex items-center gap-2 font-mono text-xs accent-text bg-primary/10 border border-primary/30 rounded-full px-3 py-1.5 shrink-0">
-                  <Calendar className="h-3.5 w-3.5" />
+                  <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                   {item.date[lang]}
                 </span>
               </div>
               <p className="text-sm md:text-base text-muted-foreground mb-6 font-medium flex items-center gap-2">
-                <MapPin className="h-4 w-4" /> @ {item.company}
+                <MapPin className="h-4 w-4" aria-hidden="true" /> @ {item.company}
               </p>
               <ul className="space-y-3.5 text-sm md:text-base">
                 {item.bullets[lang].map((b, bi) => (
                   <li key={bi} className="flex gap-3">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary shadow-glow" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary shadow-glow" aria-hidden="true" />
                     <span className="text-muted-foreground leading-relaxed">{b}</span>
                   </li>
                 ))}
