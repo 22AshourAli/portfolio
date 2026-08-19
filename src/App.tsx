@@ -16,6 +16,7 @@ const Courses = lazy(() => import("@/components/portfolio/EducationCourses").the
 const Contact = lazy(() => import("@/components/portfolio/Contact").then((m) => ({ default: m.Contact })));
 const Footer = lazy(() => import("@/components/portfolio/Footer").then((m) => ({ default: m.Footer })));
 const FloatingActions = lazy(() => import("@/components/portfolio/Footer").then((m) => ({ default: m.FloatingActions })));
+const SiteReader = lazy(() => import("@/components/portfolio/SiteReader").then((m) => ({ default: m.SiteReader })));
 
 const fallback = <div className="min-h-[30vh]" aria-hidden="true" />;
 
@@ -81,6 +82,7 @@ export default function App() {
           <Contact />
           <Footer />
           <FloatingActions />
+          <SiteReader />
         </Suspense>
       </main>
       <Toaster richColors position="top-center" />
