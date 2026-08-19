@@ -314,5 +314,5 @@ export const personal = {
   github: "https://github.com/22AshourAli",
   linkedin: "https://www.linkedin.com/in/ashour-ali-476590284/",
   formspree: "https://formspree.io/f/xzdoeogp",
-  cv: "/AshourAli_CV.pdf",
+  cv: "/ASHOUR ALI ASHOUR.pdf",
 };
