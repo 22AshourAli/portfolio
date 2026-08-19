@@ -189,9 +189,9 @@ export function Hero() {
     _name = "ashour.ali"
 
     name      = "Ashour Ali Ashour"
-    role      = "Data Analyst | Odoo Dev"
-    stack     = ["Python", "Odoo", "Power BI",
-                 "Excel", "QWeb", "Tailwind"]
+    role      = "Odoo Dev | Front-End | Data"
+    stack     = ["Python", "Odoo", "React",
+                 "Power BI", "PostgreSQL"]
     location  = "Riyadh, KSA 🇸🇦"
     available = True
 

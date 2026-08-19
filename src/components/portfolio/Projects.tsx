@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, ExternalLink, BarChart3, X, Palette } from "lucide-react";
+import { Github, ExternalLink, BarChart3, X } from "lucide-react";
 import { useAppPrefs } from "@/hooks/use-app-prefs";
 import { t } from "@/lib/content";
 import { Section, SectionHeader } from "./Section";
 
-const FILTERS = ["all", "odoo", "data", "frontend", "design"] as const;
+const FILTERS = ["all", "odoo", "data", "frontend"] as const;
 type Filter = (typeof FILTERS)[number];
 
 export function Projects() {
@@ -52,25 +52,22 @@ export function Projects() {
         {items.map((p, i) => {
           const image = (p as (typeof t.projects.items)[number] & { image?: string }).image;
           const isData = p.kind === "data";
-          const isDesign = p.kind === "design";
-          const Icon = p.kind === "odoo" ? Github : isData ? BarChart3 : isDesign ? Palette : ExternalLink;
+          const Icon = p.kind === "odoo" ? Github : isData ? BarChart3 : ExternalLink;
           const cta =
             p.kind === "odoo"
               ? t.projects.viewCode[lang]
               : isData
                 ? t.projects.viewDashboard[lang]
-                : isDesign
-                  ? t.projects.viewDesign[lang]
-                  : t.projects.viewLive[lang];
+                : t.projects.viewLive[lang];
 
           return (
             <motion.a
               key={p.name.en}
               href={p.link}
-              target={isData || isDesign ? undefined : "_blank"}
-              rel={isData || isDesign ? undefined : "noreferrer"}
+              target={isData ? undefined : "_blank"}
+              rel={isData ? undefined : "noreferrer"}
               onClick={(e) => {
-                if ((isData || isDesign) && image) {
+                if (isData && image) {
                   e.preventDefault();
                   setLightbox(image);
                 }
@@ -142,7 +139,7 @@ export function Projects() {
             onClick={() => setLightbox(null)}
             role="dialog"
             aria-modal="true"
-            aria-label={lang === "ar" ? "معاينة التصميم" : "Design preview"}
+            aria-label={lang === "ar" ? "معاينة اللوحة" : "Dashboard preview"}
             className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
           >
             <button
@@ -161,7 +158,7 @@ export function Projects() {
               transition={{ duration: 0.3 }}
               onClick={(e) => e.stopPropagation()}
               src={lightbox}
-              alt={lang === "ar" ? "معاينة" : "Preview"}
+              alt={lang === "ar" ? "معاينة لوحة البيانات" : "Dashboard preview"}
               className="max-w-full max-h-[88vh] rounded-xl shadow-2xl object-contain"
             />
           </motion.div>

@@ -281,12 +281,7 @@ html:has(.cursor-glow):not(.reduced) .cursor-glow {
   }
 }
 
-#about h2{
-padding-bottom: 8px;
-}
-#experience h2{
-padding-bottom: 8px;
-}
-#skills h2{
-padding-bottom: 8px;
+/* Section heading spacing */
+section h2 {
+  padding-bottom: 12px;
 }

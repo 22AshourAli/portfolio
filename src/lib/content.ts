@@ -18,19 +18,15 @@ export const t = {
       "Odoo Developer",
       "Front-End Web Developer",
       "Data Analyst",
-      "ERP Specialist",
-      "Graphic Designer",
     ],
     rolesAr: [
       "مطور أودو",
-      "مطور واجهات أمامية",
+      "مطور واجهات أمامية للمواقع",
       "محلل بيانات",
-      "أخصائي ERP",
-      "مصمم جرافيك",
     ],
     tagline: {
-      en: "I craft data-driven dashboards, build scalable Odoo ERP solutions, design modern web interfaces, and create stunning visual designs — turning ideas into powerful digital experiences.",
-      ar: "أبني لوحات بيانات تفاعلية وحلول أودو ERP متقدمة وواجهات ويب عصرية وتصاميم بصرية مبهرة — أحوّل الأفكار إلى تجارب رقمية قوية.",
+      en: "I build scalable Odoo ERP solutions, craft modern web interfaces, and turn raw data into clear, actionable dashboards — delivering end-to-end digital solutions with precision and performance.",
+      ar: "أبني حلول أودو ERP متقدمة، وأصمم واجهات ويب عصرية، وأحوّل البيانات الخام إلى لوحات تفاعلية واضحة — أقدم حلولاً رقمية شاملة بدقة وأداء عالي.",
     },
     downloadCV: { en: "Download CV", ar: "تحميل السيرة الذاتية" },
     contactMe: { en: "Contact Me", ar: "تواصل معي" },
@@ -40,8 +36,8 @@ export const t = {
     title: { en: "About Me", ar: "نبذة عني" },
     eyebrow: { en: "// who-am-i", ar: "// من-أنا" },
     body: {
-      en: "Multi-disciplinary professional based in Riyadh, Saudi Arabia, with 3+ years of hands-on experience across data analysis, Odoo ERP development, front-end web development, and graphic design. I specialize in transforming raw data into actionable insights with Power BI and Excel, building custom Odoo modules with Python and PostgreSQL, crafting responsive web applications with React and Tailwind CSS, and designing impactful visual content — from business cards and social media graphics to flyers and brochures. A graduate in Management Information Systems with a passion for precision, performance, and delivering results that make a real difference.",
-      ar: "محترف متعدد التخصصات مقيم في الرياض، السعودية، بخبرة تزيد عن 3 سنوات في تحليل البيانات وتطوير أنظمة أودو ERP وتطوير واجهات الويب والتصميم الجرافيكي. متخصص في تحويل البيانات الخام إلى رؤى قابلة للتنفيذ باستخدام Power BI و Excel، وبناء موديولات أودو مخصصة باستخدام Python و PostgreSQL، وتطوير تطبيقات ويب متجاوبة باستخدام React و Tailwind CSS، وتصميم محتوى بصري مؤثر — من بطاقات الأعمال وتصاميم وسائل التواصل الاجتماعي إلى المنشورات والبروشورات. خريج نظم المعلومات الإدارية بشغف نحو الدقة والأداء وتحقيق نتائج حقيقية.",
+      en: "Multi-disciplinary professional based in Riyadh, Saudi Arabia, with 3+ years of hands-on experience in Odoo ERP development, front-end web development, and data analysis. I specialize in building custom Odoo modules with Python and PostgreSQL, crafting responsive web applications with React and Tailwind CSS, and transforming raw data into actionable insights with Power BI and Excel. Skilled in Photoshop for graphic design deliverables including business cards, social media graphics, flyers, and brochures. A graduate in Management Information Systems with a passion for building performant, accessible, and visually compelling digital products.",
+      ar: "محترف متعدد التخصصات مقيم في الرياض، السعودية، بخبرة تزيد عن 3 سنوات في تطوير أنظمة أودو ERP وتطوير واجهات الويب وتحليل البيانات. متخصص في بناء موديولات أودو مخصصة باستخدام Python و PostgreSQL، وتطوير تطبيقات ويب متجاوبة باستخدام React و Tailwind CSS، وتحويل البيانات الخام إلى رؤى قابلة للتنفيذ باستخدام Power BI و Excel. ماهر في Photoshop لتصميم بطاقات الأعمال وتصاميم وسائل التواصل الاجتماعي والمنشورات والبروشورات. خريج نظم المعلومات الإدارية بشغف نحو بناء منتجات رقمية عالية الأداء وقابلة للوصول وذات مظهر جذاب.",
     },
     stats: [
       { value: "3+", label: { en: "Years Experience", ar: "سنوات خبرة" } },
@@ -55,23 +51,13 @@ export const t = {
     eyebrow: { en: "// tech-stack", ar: "// المهارات-التقنية" },
     groups: [
       {
-        title: { en: "Data Analysis & BI", ar: "تحليل البيانات و BI" },
-        items: [
-          { name: "Power BI", level: 88 },
-          { name: "Excel / Power Query", level: 92 },
-          { name: "Data Cleaning & Modeling", level: 85 },
-          { name: "Data Visualization & Dashboards", level: 88 },
-          { name: "SQL Queries & Reporting", level: 82 },
-        ],
-      },
-      {
         title: { en: "Backend & ERP", ar: "الباك إند و ERP" },
         items: [
           { name: "Python", level: 85 },
           { name: "Odoo ORM & MVC", level: 88 },
           { name: "PostgreSQL / SQL", level: 82 },
-          { name: "Cron Jobs & Automation", level: 80 },
           { name: "XML / QWeb Views", level: 90 },
+          { name: "Cron Jobs & Automation", level: 80 },
         ],
       },
       {
@@ -85,23 +71,23 @@ export const t = {
         ],
       },
       {
-        title: { en: "Tools & Systems", ar: "الأدوات والأنظمة" },
+        title: { en: "Data Analysis & BI", ar: "تحليل البيانات و BI" },
+        items: [
+          { name: "Power BI", level: 88 },
+          { name: "Excel / Power Query", level: 92 },
+          { name: "Data Cleaning & Modeling", level: 85 },
+          { name: "Data Visualization", level: 88 },
+          { name: "SQL Queries & Reporting", level: 82 },
+        ],
+      },
+      {
+        title: { en: "Tools & Design", ar: "الأدوات والتصميم" },
         items: [
           { name: "Git & GitHub", level: 85 },
           { name: "Linux / Terminal", level: 80 },
           { name: "Microsoft Office Suite", level: 92 },
-          { name: "Reporting (PDF / QWeb)", level: 85 },
-          { name: "Typing Speed (80+ WPM)", level: 88 },
-        ],
-      },
-      {
-        title: { en: "Design & Creative", ar: "التصميم والإبداع" },
-        items: [
           { name: "Adobe Photoshop", level: 85 },
-          { name: "Business Card Design", level: 90 },
-          { name: "Social Media Graphics", level: 88 },
-          { name: "Flyers & Brochures", level: 85 },
-          { name: "Brand Identity Design", level: 82 },
+          { name: "Typing Speed (80+ WPM)", level: 88 },
         ],
       },
     ],
@@ -110,27 +96,6 @@ export const t = {
     title: { en: "Experience", ar: "الخبرة العملية" },
     eyebrow: { en: "// timeline", ar: "// المسيرة" },
     items: [
-      {
-        company: "Nile Insights Analytics — Cairo, Egypt",
-        role: { en: "Data Analyst", ar: "محلل بيانات" },
-        date: { en: "Jul 2023 – Jul 2025", ar: "يوليو 2023 – يوليو 2025" },
-        bullets: {
-          en: [
-            "Applied Power Query and Excel to clean, transform, and prepare large datasets for analysis and reporting.",
-            "Built interactive dashboards using Pivot Tables, Power BI, and advanced charting to summarize key metrics.",
-            "Used SQL to extract, filter, and validate data across multiple sources for accuracy and consistency.",
-            "Collaborated with stakeholders to translate business requirements into actionable data insights.",
-            "Automated recurring reports and data pipelines, reducing manual effort by 40%.",
-          ],
-          ar: [
-            "استخدام Power Query و Excel لتنظيف وتحويل وتحضير مجموعات بيانات كبيرة للتحليل وإعداد التقارير.",
-            "بناء لوحات تفاعلية باستخدام Pivot Tables و Power BI والرسوم البيانية المتقدمة لتلخيص المؤشرات الرئيسية.",
-            "استخدام SQL لاستخراج وتصفية والتحقق من البيانات عبر مصادر متعددة لضمان الدقة والاتساق.",
-            "التعاون مع أصحاب المصلحة لترجمة متطلبات العمل إلى رؤى بيانات قابلة للتنفيذ.",
-            "أتمتة التقارير الدورية وخطوط البيانات، مما قلل الجهد اليدوي بنسبة 40%.",
-          ],
-        },
-      },
       {
         company: "DesignTech Engineering Consultants",
         role: { en: "Odoo Developer", ar: "مطور أودو" },
@@ -154,22 +119,41 @@ export const t = {
       },
       {
         company: "Freelance",
-        role: { en: "Front-End Developer & Graphic Designer", ar: "مطور واجهات ومصمم جرافيك" },
+        role: { en: "Front-End Web Developer", ar: "مطور واجهات أمامية للمواقع" },
         date: { en: "Jan 2023 – Present", ar: "يناير 2023 – حتى الآن" },
         bullets: {
           en: [
             "Designed and developed pixel-perfect, responsive websites and landing pages for diverse clients.",
             "Built modern interfaces with React, TypeScript, Tailwind CSS, Bootstrap, and vanilla JavaScript.",
-            "Created professional business cards, social media graphics, flyers, and brochures using Photoshop.",
             "Optimized websites for maximum speed, scalability, SEO compliance, and Core Web Vitals.",
             "Collaborated directly with clients to deliver exact design and functionality requirements.",
           ],
           ar: [
             "تصميم وتطوير مواقع إلكترونية وصفحات هبوط متجاوبة بتصميم احترافي للعملاء.",
             "بناء واجهات حديثة باستخدام React و TypeScript و Tailwind CSS و Bootstrap و JavaScript.",
-            "تصميم بطاقات أعمال وتصاميم وسائل التواصل الاجتماعي ومنشورات وبروشورات باستخدام Photoshop.",
             "تحسين المواقع من حيث السرعة وقابلية التوسع والتوافق مع محركات البحث وCore Web Vitals.",
             "التعاون المباشر مع العملاء لإنجاز متطلبات التصميم والوظائف بدقة.",
+          ],
+        },
+      },
+      {
+        company: "Nile Insights Analytics — Cairo, Egypt",
+        role: { en: "Data Analyst", ar: "محلل بيانات" },
+        date: { en: "Jul 2023 – Jul 2025", ar: "يوليو 2023 – يوليو 2025" },
+        bullets: {
+          en: [
+            "Applied Power Query and Excel to clean, transform, and prepare large datasets for analysis.",
+            "Built interactive dashboards using Pivot Tables, Power BI, and advanced charting.",
+            "Used SQL to extract, filter, and validate data across multiple sources for accuracy.",
+            "Collaborated with stakeholders to translate business requirements into actionable insights.",
+            "Automated recurring reports and data pipelines, reducing manual effort by 40%.",
+          ],
+          ar: [
+            "استخدام Power Query و Excel لتنظيف وتحويل وتحضير مجموعات بيانات كبيرة للتحليل.",
+            "بناء لوحات تفاعلية باستخدام Pivot Tables و Power BI والرسوم البيانية المتقدمة.",
+            "استخدام SQL لاستخراج وتصفية والتحقق من البيانات عبر مصادر متعددة لضمان الدقة.",
+            "التعاون مع أصحاب المصلحة لترجمة متطلبات العمل إلى رؤى بيانات قابلة للتنفيذ.",
+            "أتمتة التقارير الدورية وخطوط البيانات، مما قلل الجهد اليدوي بنسبة 40%.",
           ],
         },
       },
@@ -183,12 +167,10 @@ export const t = {
       odoo: { en: "Odoo & ERP", ar: "أودو و ERP" },
       data: { en: "Data Analysis", ar: "تحليل البيانات" },
       frontend: { en: "Web & Sites", ar: "المواقع والويب" },
-      design: { en: "Design", ar: "التصميم" },
     },
     viewCode: { en: "View Code", ar: "عرض الكود" },
     viewLive: { en: "Live Preview", ar: "معاينة حية" },
     viewDashboard: { en: "View Dashboard", ar: "عرض اللوحة" },
-    viewDesign: { en: "View Design", ar: "عرض التصميم" },
     items: [
       {
         name: { en: "Todo Task Management — Odoo Module", ar: "نظام إدارة المهام — موديول أودو" },
@@ -295,8 +277,8 @@ export const t = {
     title: { en: "Let's Build Something", ar: "لنبنِ شيئًا معًا" },
     eyebrow: { en: "// get-in-touch", ar: "// تواصل" },
     subtitle: {
-      en: "Based in Riyadh, Saudi Arabia — open to data analyst, Odoo, front-end, and design opportunities. Drop a message — I reply quickly.",
-      ar: "مقيم في الرياض، السعودية — متاح لفرص تحليل البيانات وأودو وتطوير الواجهات والتصميم. اترك رسالة — أرد بسرعة.",
+      en: "Based in Riyadh, Saudi Arabia — open to Odoo, front-end, and data analyst opportunities. Drop a message — I reply quickly.",
+      ar: "مقيم في الرياض، السعودية — متاح لفرص أودو وتطوير الواجهات وتحليل البيانات. اترك رسالة — أرد بسرعة.",
     },
     badge: { en: "Available for opportunities", ar: "متاح للفرص" },
     location: { en: "Riyadh, Saudi Arabia", ar: "الرياض، السعودية" },
