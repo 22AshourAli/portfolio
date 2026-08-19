@@ -56,7 +56,11 @@ export function Hero() {
   };
 
   return (
-    <section id="home" className="relative min-h-[100svh] flex items-center overflow-hidden pt-20">
+    <section
+      id="home"
+      className="relative min-h-[100svh] flex items-center overflow-hidden pt-20"
+      aria-label={lang === "ar" ? "الرئيسية" : "Home"}
+    >
       <div className="absolute inset-0 grid-bg pointer-events-none" aria-hidden="true" />
       <div
         className="absolute inset-0 pointer-events-none"
@@ -93,9 +97,13 @@ export function Hero() {
             className="text-2xl md:text-3xl font-display font-semibold"
             role="status"
             aria-live="polite"
-            aria-label={lang === "ar" ? "المسمى الوظيفي الحالي" : "Current role"}
+            aria-atomic="true"
+            aria-label={lang === "ar" ? "المسمى الوظيفي" : "Job title"}
           >
-            <span className="accent-text caret">{text || "\u00A0"}</span>
+            <span className="sr-only">
+              {lang === "ar" ? "المسمى الوظيفي:" : "Job title:"} {roles[idx % roles.length]}
+            </span>
+            <span className="accent-text caret" aria-hidden="true">{text || "\u00A0"}</span>
           </motion.div>
 
           <motion.p
@@ -112,6 +120,8 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.45 }}
             className="flex flex-wrap items-center gap-3"
+            role="group"
+            aria-label={lang === "ar" ? "إجراءات رئيسية" : "Primary actions"}
           >
             <a
               href={personal.cv}
@@ -119,7 +129,7 @@ export function Hero() {
               className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-semibold shadow-glow hover:scale-[1.03] transition-transform"
               aria-label={t.hero.downloadCV[lang]}
             >
-              <Download className="h-4 w-4" />
+              <Download className="h-4 w-4" aria-hidden="true" />
               {t.hero.downloadCV[lang]}
             </a>
             <button
@@ -127,7 +137,7 @@ export function Hero() {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border hover:border-primary hover:text-primary transition-colors font-semibold"
               aria-label={t.hero.contactMe[lang]}
             >
-              <Mail className="h-4 w-4" />
+              <Mail className="h-4 w-4" aria-hidden="true" />
               {t.hero.contactMe[lang]}
             </button>
             {showInstall && (
@@ -138,7 +148,7 @@ export function Hero() {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-primary/50 hover:border-primary hover:text-primary transition-colors font-semibold"
                 aria-label={lang === "ar" ? "تثبيت التطبيق" : "Install App"}
               >
-                <Smartphone className="h-4 w-4" />
+                <Smartphone className="h-4 w-4" aria-hidden="true" />
                 {lang === "ar" ? "تثبيت التطبيق" : "Install App"}
               </motion.button>
             )}
@@ -149,6 +159,8 @@ export function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.6 }}
             className="flex items-center gap-3 pt-2"
+            role="list"
+            aria-label={lang === "ar" ? "روابط التواصل الاجتماعي" : "Social links"}
           >
             {[
               { icon: Github, href: personal.github, label: "GitHub" },
@@ -161,9 +173,10 @@ export function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
+                role="listitem"
                 className="h-11 w-11 grid place-items-center rounded-full border border-border hover:border-primary hover:text-primary hover:-translate-y-0.5 transition-all"
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-4 w-4" aria-hidden="true" />
               </a>
             ))}
           </motion.div>
@@ -207,8 +220,8 @@ export function Hero() {
         className="cursor-pointer absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
         aria-label={t.hero.scroll[lang]}
       >
-        <span className="text-xs font-mono uppercase tracking-widest">{t.hero.scroll[lang]}</span>
-        <ArrowDown className="h-4 w-4 animate-bounce" />
+        <span className="text-xs font-mono uppercase tracking-widest" aria-hidden="true">{t.hero.scroll[lang]}</span>
+        <ArrowDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
       </button>
     </section>
   );

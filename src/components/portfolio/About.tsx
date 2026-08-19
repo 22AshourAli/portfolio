@@ -29,7 +29,7 @@ export function About() {
   const { lang } = useAppPrefs();
   return (
     <Section id="about">
-      <SectionHeader eyebrow={t.about.eyebrow[lang]} title={t.about.title[lang]} />
+      <SectionHeader eyebrow={t.about.eyebrow[lang]} title={t.about.title[lang]} id="about-heading" />
       <div className="grid lg:grid-cols-12 gap-10 items-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
@@ -43,10 +43,12 @@ export function About() {
             <div className="relative h-56 w-56 md:h-72 md:w-72 rounded-3xl glass grid place-items-center shadow-elevated transition-transform hover:scale-105 duration-300">
               <img
                 src="/ashour_ali.jpg"
-                alt={lang === "ar" ? "عاشور علي عاشور — محلل بيانات ومطور أودو" : "Ashour Ali Ashour — Data Analyst & Odoo Developer"}
+                alt={lang === "ar" ? "صورة عاشور علي عاشور" : "Photo of Ashour Ali Ashour"}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover rounded-3xl"
+                width="288"
+                height="288"
               />
             </div>
           </div>
@@ -63,7 +65,11 @@ export function About() {
             {t.about.body[lang]}
           </motion.p>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div
+            className="grid grid-cols-2 md:grid-cols-4 gap-4"
+            role="list"
+            aria-label={lang === "ar" ? "إحصائيات" : "Statistics"}
+          >
             {t.about.stats.map((s, i) => (
               <motion.div
                 key={i}
@@ -72,6 +78,7 @@ export function About() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 className="glass rounded-xl p-5 hover:border-primary/40 transition-colors"
+                role="listitem"
               >
                 <div className="text-3xl md:text-4xl font-display font-bold accent-text">
                   <CountUp value={s.value} />

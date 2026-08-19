@@ -142,7 +142,7 @@ export function Contact() {
 
   return (
     <Section id="contact">
-      <SectionHeader eyebrow={t.contact.eyebrow[lang]} title={t.contact.title[lang]} />
+      <SectionHeader eyebrow={t.contact.eyebrow[lang]} title={t.contact.title[lang]} id="contact-heading" />
 
       <div className="flex flex-col items-start mb-10 gap-3">
         <div className="flex flex-wrap items-center gap-3">
@@ -248,19 +248,19 @@ export function Contact() {
               {loading ? (
                 <motion.span key="loading" className="inline-flex items-center gap-2"
                   initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                   {t.contact.form.sending[lang]}
                 </motion.span>
               ) : done ? (
                 <motion.span key="done" className="inline-flex items-center gap-2"
                   initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-                  <CheckCircle2 className="h-4 w-4" />
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   {lang === "ar" ? "تم الإرسال!" : "Sent!"}
                 </motion.span>
               ) : (
                 <motion.span key="send" className="inline-flex items-center gap-2"
                   initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-                  <Send className="h-4 w-4" />
+                  <Send className="h-4 w-4" aria-hidden="true" />
                   {t.contact.form.send[lang]}
                 </motion.span>
               )}
@@ -268,7 +268,7 @@ export function Contact() {
           </motion.button>
         </motion.form>
 
-        <div className="lg:col-span-2 grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
+        <div className="lg:col-span-2 grid sm:grid-cols-2 lg:grid-cols-1 gap-4" role="list" aria-label={lang === "ar" ? "طرق التواصل" : "Contact methods"}>
           {cards.map((c, i) => (
             <motion.a
               key={c.title}
@@ -281,8 +281,10 @@ export function Contact() {
               transition={{ duration: 0.45, delay: i * 0.08 }}
               whileHover={{ y: -3, transition: { duration: 0.2 } }}
               className="glass rounded-xl p-5 flex items-center gap-4 hover:border-primary/50 transition-colors group"
+              role="listitem"
+              aria-label={`${c.title}: ${c.value}`}
             >
-              <div className="h-11 w-11 rounded-lg bg-primary/15 text-primary grid place-items-center shrink-0 group-hover:bg-primary/25 transition-colors">
+              <div className="h-11 w-11 rounded-lg bg-primary/15 text-primary grid place-items-center shrink-0 group-hover:bg-primary/25 transition-colors" aria-hidden="true">
                 <c.icon className="h-5 w-5" />
               </div>
               <div className="min-w-0">

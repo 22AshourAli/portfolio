@@ -28,15 +28,20 @@ export function Projects() {
 
   return (
     <Section id="projects" className="bg-surface/40">
-      <SectionHeader eyebrow={t.projects.eyebrow[lang]} title={t.projects.title[lang]} />
+      <SectionHeader eyebrow={t.projects.eyebrow[lang]} title={t.projects.title[lang]} id="projects-heading" />
 
-      <div className="flex flex-wrap justify-center gap-2 mb-10" role="tablist" aria-label={lang === "ar" ? "تصفية المشاريع" : "Filter projects"}>
+      <div
+        className="flex flex-wrap justify-center gap-2 mb-10"
+        role="tablist"
+        aria-label={lang === "ar" ? "تصفية المشاريع" : "Filter projects"}
+      >
         {FILTERS.map((k) => (
           <button
             key={k}
             onClick={() => setFilter(k)}
             role="tab"
             aria-selected={filter === k}
+            aria-controls="projects-grid"
             className={`cursor-pointer px-4 py-1.5 rounded-full text-sm font-mono border transition-colors ${
               filter === k
                 ? "bg-primary text-primary-foreground border-primary shadow-glow"
@@ -48,7 +53,12 @@ export function Projects() {
         ))}
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div
+        id="projects-grid"
+        role="tabpanel"
+        className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+        aria-label={lang === "ar" ? "قائمة المشاريع" : "Projects list"}
+      >
         {items.map((p, i) => {
           const image = (p as (typeof t.projects.items)[number] & { image?: string }).image;
           const isData = p.kind === "data";
@@ -77,6 +87,7 @@ export function Projects() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.55, delay: i * 0.06 }}
               className="tilt-card group glass rounded-2xl overflow-hidden flex flex-col relative"
+              aria-label={`${p.name[lang]} — ${cta}`}
             >
               <div className="relative h-44 shrink-0 overflow-hidden bg-gradient-to-br from-primary/15 via-secondary to-background">
                 {image ? (
@@ -109,7 +120,7 @@ export function Projects() {
                   </h3>
                   <span className="font-mono text-xs accent-text shrink-0" aria-hidden="true">0{i + 1}</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2" aria-label={lang === "ar" ? "التقنيات المستخدمة" : "Technologies used"}>
                   {p.tags.map((tag) => (
                     <span
                       key={tag}
@@ -120,7 +131,7 @@ export function Projects() {
                   ))}
                 </div>
                 <div className="mt-auto inline-flex items-center gap-2 text-sm font-semibold accent-text pt-2">
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                   {cta}
                 </div>
               </div>
@@ -148,7 +159,7 @@ export function Projects() {
               title={lang === "ar" ? "إغلاق" : "Close"}
               className="cursor-pointer absolute top-4 end-4 inline-flex items-center gap-2 h-11 px-4 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors font-mono text-sm"
             >
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" aria-hidden="true" />
               {lang === "ar" ? "إغلاق" : "Close"}
             </button>
             <motion.img

@@ -12,9 +12,13 @@ export function Experience() {
 
   return (
     <Section id="experience">
-      <SectionHeader eyebrow={t.experience.eyebrow[lang]} title={t.experience.title[lang]} />
+      <SectionHeader eyebrow={t.experience.eyebrow[lang]} title={t.experience.title[lang]} id="experience-heading" />
 
-      <div className="flex flex-wrap justify-center gap-2 mb-10" role="tablist" aria-label={lang === "ar" ? "الخبرات العملية" : "Work experience"}>
+      <div
+        className="flex flex-wrap justify-center gap-2 mb-10"
+        role="tablist"
+        aria-label={lang === "ar" ? "الخبرات العملية" : "Work experience"}
+      >
         {t.experience.items.map((it, i) => (
           <button
             key={i}
@@ -22,6 +26,8 @@ export function Experience() {
             role="tab"
             aria-selected={active === i}
             aria-controls={`experience-panel-${i}`}
+            id={`experience-tab-${i}`}
+            tabIndex={active === i ? 0 : -1}
             className={`cursor-pointer px-5 py-2.5 rounded-full text-sm font-mono border transition-colors ${
               active === i
                 ? "bg-primary text-primary-foreground border-primary shadow-glow"
@@ -39,11 +45,13 @@ export function Experience() {
             key={active}
             id={`experience-panel-${active}`}
             role="tabpanel"
+            aria-labelledby={`experience-tab-${active}`}
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.35 }}
             className="glass rounded-3xl p-7 md:p-10 relative overflow-hidden"
+            tabIndex={0}
           >
             <div className="absolute -top-24 -end-24 h-64 w-64 rounded-full bg-primary/15 blur-3xl pointer-events-none" aria-hidden="true" />
             <div className="relative">
@@ -62,9 +70,9 @@ export function Experience() {
               <p className="text-sm md:text-base text-muted-foreground mb-6 font-medium flex items-center gap-2">
                 <MapPin className="h-4 w-4" aria-hidden="true" /> @ {item.company}
               </p>
-              <ul className="space-y-3.5 text-sm md:text-base">
+              <ul className="space-y-3.5 text-sm md:text-base" role="list" aria-label={lang === "ar" ? "المهام والإنجازات" : "Responsibilities and achievements"}>
                 {item.bullets[lang].map((b, bi) => (
-                  <li key={bi} className="flex gap-3">
+                  <li key={bi} className="flex gap-3" role="listitem">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary shadow-glow" aria-hidden="true" />
                     <span className="text-muted-foreground leading-relaxed">{b}</span>
                   </li>

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { AppPrefsProvider } from "@/hooks/use-app-prefs";
+import { AppPrefsProvider, useAppPrefs } from "@/hooks/use-app-prefs";
 import { Toaster } from "@/components/ui/sonner";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Hero } from "@/components/portfolio/Hero";
@@ -17,21 +17,58 @@ const Contact = lazy(() => import("@/components/portfolio/Contact").then((m) => 
 const Footer = lazy(() => import("@/components/portfolio/Footer").then((m) => ({ default: m.Footer })));
 const FloatingActions = lazy(() => import("@/components/portfolio/Footer").then((m) => ({ default: m.FloatingActions })));
 
-const fallback = <div className="min-h-[30vh]" />;
+const fallback = <div className="min-h-[30vh]" aria-hidden="true" />;
+
+function SkipLinks() {
+  const { lang } = useAppPrefs();
+  return (
+    <div className="sr-only focus-within:fixed focus-within:top-0 focus-within:left-0 focus-within:z-[9999] focus-within:w-full focus-within:bg-background focus-within:p-4 focus-within:shadow-lg">
+      <a
+        href="#main-content"
+        className="sr-only-focusable block px-4 py-2 text-sm font-semibold rounded-lg bg-primary text-primary-foreground"
+      >
+        {lang === "ar" ? "تخطي إلى المحتوى الرئيسي" : "Skip to main content"}
+      </a>
+      <a
+        href="#contact"
+        className="sr-only-focusable block px-4 py-2 text-sm font-semibold rounded-lg bg-primary text-primary-foreground mt-2"
+      >
+        {lang === "ar" ? "تخطي إلى التواصل" : "Skip to contact"}
+      </a>
+    </div>
+  );
+}
+
+function ScreenReaderAnnouncer() {
+  return (
+    <>
+      <div
+        id="lang-announce"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="sr-only"
+      />
+      <div
+        id="page-announcer"
+        role="log"
+        aria-live="polite"
+        aria-atomic="true"
+        className="sr-only"
+      />
+    </>
+  );
+}
 
 export default function App() {
   return (
     <AppPrefsProvider>
-      <a
-        href="#main-content"
-        className="sr-only sr-only-focusable"
-      >
-        Skip to main content
-      </a>
+      <SkipLinks />
+      <ScreenReaderAnnouncer />
       <Preloader />
       <ScrollProgress />
       <CursorGlow />
-      <main id="main-content" className="relative overflow-x-hidden" role="main">
+      <main id="main-content" className="relative overflow-x-hidden">
         <Navbar />
         <Hero />
         <Suspense fallback={fallback}>

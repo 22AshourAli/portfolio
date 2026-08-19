@@ -160,14 +160,28 @@
     border-width: 0;
   }
   .sr-only-focusable:focus {
-    position: static;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99999;
     width: auto;
     height: auto;
-    padding: inherit;
-    margin: inherit;
+    padding: 1rem 2rem;
+    margin: 0;
     overflow: visible;
     clip: auto;
     white-space: normal;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 0 0 0.5rem 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .sr-only-focusable:focus:focus-visible {
+    outline: 3px solid var(--foreground);
+    outline-offset: 2px;
   }
 }
 

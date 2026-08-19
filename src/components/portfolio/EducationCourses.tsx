@@ -8,7 +8,7 @@ export function Education() {
   const { lang } = useAppPrefs();
   return (
     <Section id="education">
-      <SectionHeader eyebrow={t.education.eyebrow[lang]} title={t.education.title[lang]} />
+      <SectionHeader eyebrow={t.education.eyebrow[lang]} title={t.education.title[lang]} id="education-heading" />
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -25,7 +25,11 @@ export function Education() {
             <h3 className="font-display text-2xl md:text-3xl font-bold">{t.education.degree[lang]}</h3>
             <p className="text-muted-foreground font-mono text-sm">{t.education.year[lang]}</p>
             <p className="text-base">{t.education.grade[lang]}</p>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/15 text-primary border border-primary/30 text-sm font-semibold">
+            <div
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/15 text-primary border border-primary/30 text-sm font-semibold"
+              role="status"
+              aria-label={t.education.project[lang]}
+            >
               <Star className="h-4 w-4 fill-current" aria-hidden="true" />
               {t.education.project[lang]}
             </div>
@@ -40,8 +44,8 @@ export function Courses() {
   const { lang } = useAppPrefs();
   return (
     <Section id="courses" className="bg-surface/40">
-      <SectionHeader eyebrow={t.courses.eyebrow[lang]} title={t.courses.title[lang]} />
-      <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <SectionHeader eyebrow={t.courses.eyebrow[lang]} title={t.courses.title[lang]} id="courses-heading" />
+      <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4" role="list" aria-label={lang === "ar" ? "الدورات والتدريب" : "Courses and training"}>
         {t.courses.items.map((c, i) => (
           <motion.div
             key={i}
@@ -50,6 +54,7 @@ export function Courses() {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.45, delay: i * 0.06 }}
             className="glass rounded-xl p-5 flex items-start gap-4 hover:border-primary/40 transition-colors"
+            role="listitem"
           >
             <div className="h-10 w-10 rounded-lg bg-primary/15 text-primary grid place-items-center shrink-0" aria-hidden="true">
               <BookOpen className="h-5 w-5" />

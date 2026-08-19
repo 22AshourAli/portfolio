@@ -35,8 +35,14 @@ export function AppPrefsProvider({ children }: { children: ReactNode }) {
     html.dir = lang === "ar" ? "rtl" : "ltr";
     document.title =
       lang === "ar"
-        ? "عاشور علي عاشور — محلل بيانات ومطور أودو"
-        : "Ashour Ali — Data Analyst & Odoo Developer";
+        ? "عاشور علي عاشور — مطور أودو ومواقع و محلل بيانات"
+        : "Ashour Ali — Odoo Developer, Front-End Web Developer & Data Analyst";
+
+    const announce = document.getElementById("lang-announce");
+    if (announce) {
+      announce.textContent = lang === "ar" ? "تم التبديل إلى العربية" : "Switched to English";
+    }
+
     localStorage.setItem("lang", lang);
   }, [lang, mounted]);
 
